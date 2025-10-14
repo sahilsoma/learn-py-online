@@ -606,6 +606,22 @@
             white-space: nowrap; /* Keeps button text on one line */
         }
 
+        /* notice */
+        #notice{
+            padding-top: 20px;
+            font-size: 24px;
+            font-weight: 900;
+            color: red;
+            position: sticky;
+            top: 60px;
+            background-color: rgba(255, 255, 255, 0.7);
+            z-index: 9999 !important;
+        }
+
+        #notice marquee{
+            
+
+        }
     </style>
 </head>
 <body>
@@ -632,6 +648,12 @@
             </div>
         </div>
     </nav>
+
+    <div class="row" id="notice">
+        <div class="col-12">
+            <marquee behavior="" direction="">*** Important *** 25% flat discount for all my previous students</marquee>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
