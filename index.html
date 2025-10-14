@@ -606,22 +606,85 @@
             white-space: nowrap; /* Keeps button text on one line */
         }
 
-        /* notice */
-        #notice{
-            padding-top: 20px;
-            font-size: 24px;
-            font-weight: 900;
-            color: red;
-            position: sticky;
-            top: 60px;
-            background-color: rgba(255, 255, 255, 0.7);
-            z-index: 9999 !important;
+         /* Notice Banner Styling */
+        .notice-banner {
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            color: #fff;
+            padding: 15px 20px;
+            /* border-radius: 8px; */
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            flex-wrap: wrap;
+            text-align: center;
+            animation: slideIn 1s ease-out;
+            position: relative;
         }
 
-        #notice marquee{
-            
-
+        /* Subtle entrance animation */
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
+
+        /* Emoji bounce animation */
+        .bounce {
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Pulse effect for the CTA button */
+        .pulse-btn {
+            animation: pulse 2s infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .pulse-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        /* Responsive text */
+        @media (max-width: 576px) {
+            .notice-banner {
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+
+            .notice-icon {
+                font-size: 1.2rem;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -649,11 +712,19 @@
         </div>
     </nav>
 
-    <div class="row" id="notice">
-        <div class="col-12">
-            <marquee behavior="" direction="">*** Important *** 25% flat discount for all my previous students</marquee>
+   <div class="row" id="notice">
+    <div class="col-12">
+        <div class="notice-banner animate-pop">
+            <span class="notice-icon bounce">🎓</span>
+            <span class="notice-text">
+                <strong>Limited Offer:</strong> 25% off for all my previous students!
+            </span>
+            <a href="https://forms.gle/becroLry1f1iQGTk7" target="_blank" class="btn btn-light btn-sm ms-3 pulse-btn">Enroll Now</a>
         </div>
     </div>
+</div>
+
+
 
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
