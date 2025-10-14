@@ -574,11 +574,38 @@
             font-size: 20px;
             transition: 0.5s ease-in-out;
             color: #764ba2;
+            margin-top: 20px;
         }
 
         .trust-badge:hover i{
             color:#667eea;
         }
+
+        /* whatsapp overflow handling */
+        .contact p {
+            display: flex;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
+            align-items: center;
+            gap: 8px; /* Adds spacing between elements */
+            overflow-wrap: break-word; /* Ensures long text wraps */
+            word-break: break-word;
+            max-width: 100%; /* Ensures it doesn't exceed container width */
+        }
+
+        #contact-phone {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            direction: ltr;
+            flex: 1 1 auto; /* Allows it to grow and shrink */
+        }
+
+        .btn-copy {
+            flex-shrink: 0; /* Prevents the button from shrinking too much */
+            white-space: nowrap; /* Keeps button text on one line */
+        }
+
     </style>
 </head>
 <body>
@@ -938,14 +965,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="card testimonial-card">
-                                <p>"I have learned Python from sir and learning web development from him, and honestly it's been a really good experience. I really appreciate that he is patient and always ready to clear doubts, giving each student proper time. He is not only a good computer teacher but also a very good mentor with a unique and interactive approach to teaching. Overall, I have learned a lot in his class."</p>
-                                <p><strong>— Prabhjot K. (Jammu)</strong></p>
+                                <p>"I have learned Python from Sahil sir and learning web development from him, and honestly it's been a really good experience. I really appreciate that he is patient and always ready to clear doubts, giving each student proper time. He is not only a good computer teacher but also a very good mentor with a unique and interactive approach to teaching. Overall, I have learned a lot in his class."</p>
+                                <p><strong>— Prabhjot K. (Jammu) <br> <small>[Pyhon Basics and Frontend Development student]</small></strong></p>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="card testimonial-card">
-                                <p>"I'm truly fortunate to have had this instructor as my teacher. He's an exceptional educator with profound expertise in coding that extends far beyond the fundamentals. His patience, empathy, and willingness to help are genuinely inspiring. He creates a comfortable and supportive learning environment, addressing every question with care. Thanks to his guidance, I've gained confidence in my coding abilities. I wholeheartedly recommend him to anyone seeking a knowledgeable, empathetic, and supportive teacher."</p>
-                                <p><strong>— Vishali D. (Maharashtra)</strong></p>
+                                <p>"I'm truly fortunate to have had Sahil sir as my teacher. He's an exceptional educator with profound expertise in coding that extends far beyond the fundamentals. His patience, empathy, and willingness to help are genuinely inspiring. He creates a comfortable and supportive learning environment, addressing every question with care. Thanks to his guidance, I've gained confidence in my coding abilities. I wholeheartedly recommend him to anyone seeking a knowledgeable, empathetic, and supportive teacher."</p>
+                                <p><strong>— Vishali D. (Maharashtra) <br> <small>[Pyhon &amp; SQL, Python Advanced and MERN Stack Development student]</small></strong></p>
                             </div>
                         </div>
                     </div>
@@ -960,9 +987,9 @@
             <div class="row">
                 <div class="col-md-8 offset-md-2 fade-in">
                     <h2>About the Instructor</h2>
-                    <img src="./me.png" alt="Instructor" id="me">
+                    <img src="./me.png" alt="Sahil Soma" id="me">
                     <p style="font-size: 1.1rem; line-height: 1.8;">
-                        Your instructor is an experienced educator with a Master's in Computer Applications (MCA), passionate about teaching Python and promoting technology in education. With <strong>10+ years of experience</strong> in both academic and practical programming instruction, he specializes in making complex technical concepts easy to grasp for learners at all levels.
+                        Sahil Soma is an experienced educator with a Master's in Computer Applications (MCA), passionate about teaching Python and promoting technology in education. With <strong>10+ years of experience</strong> in both academic and practical programming instruction, he specializes in making complex technical concepts easy to grasp for learners at all levels.
                     </p>
                     <p style="font-size: 1.1rem; line-height: 1.8;">
                         What truly sets this course apart is the instructor's deep sense of <strong>empathy and attention to detail</strong>. Believing that every student deserves equal opportunity to learn and grow, regardless of their background or prior experience, great care is taken in supporting each learner individually, ensuring that no one is left behind.
