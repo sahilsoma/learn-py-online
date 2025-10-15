@@ -606,22 +606,125 @@
             white-space: nowrap; /* Keeps button text on one line */
         }
 
-        /* notice */
-        #notice{
-            padding-top: 20px;
-            font-size: 24px;
-            font-weight: 900;
-            color: red;
-            position: sticky;
-            top: 60px;
-            background-color: rgba(255, 255, 255, 0.7);
-            z-index: 9999 !important;
+         /* Notice Banner Styling */
+        .notice-banner {
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            color: #fff;
+            padding: 15px 20px;
+            /* border-radius: 8px; */
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            flex-wrap: wrap;
+            text-align: center;
+            animation: slideIn 1s ease-out;
+            position: relative;
         }
 
-        #notice marquee{
-            
-
+        /* Subtle entrance animation */
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
+
+        /* Emoji bounce animation */
+        .bounce {
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Pulse effect for the CTA button */
+        .pulse-btn {
+            animation: pulse 2s infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .pulse-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        /* Responsive text */
+        @media (max-width: 576px) {
+            .notice-banner {
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+
+            .notice-icon {
+                font-size: 1.2rem;
+            }
+        }
+
+        #whatsapp, #phone {
+                position: fixed;
+                right: 20px;
+                z-index: 9999;
+                width: 50px;
+                height: 50px;
+                background-color: #25d366;
+                color: white;
+                border-radius: 50%;
+                text-align: center;
+                line-height: 50px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+                cursor: pointer;
+                font-size: 24px;
+                transition: background-color 0.3s;
+            }
+
+            #whatsapp:hover {
+                background-color: #1ebe57;
+            }
+
+            #phone {
+                bottom: 20px;
+                background-color: #007bff;
+            }
+
+            #phone:hover {
+                background-color: #0069d9;
+            }
+
+            #whatsapp {
+                bottom: 80px; /* Position above the phone icon */
+            }
+
+            #whatsapp a, #phone a {
+                color: white;
+                text-decoration: none;
+                display: block;
+            }
+
     </style>
 </head>
 <body>
@@ -649,11 +752,19 @@
         </div>
     </nav>
 
-    <div class="row" id="notice">
-        <div class="col-12">
-            <marquee behavior="" direction="">*** Important *** 25% flat discount for all my previous students</marquee>
+   <div class="row" id="notice">
+    <div class="col-12">
+        <div class="notice-banner animate-pop">
+            <span class="notice-icon bounce">🎓</span>
+            <span class="notice-text">
+                <strong>Limited Offer:</strong> 25% off for all my previous students!
+            </span>
+            <a href="https://forms.gle/becroLry1f1iQGTk7" target="_blank" class="btn btn-light btn-sm ms-3 pulse-btn">Enroll Now</a>
         </div>
     </div>
+</div>
+
+
 
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
@@ -897,6 +1008,7 @@
                                 <ul>
                                     <li>3-Day Demo: ₹99</li>
                                     <li>Full Course: ₹7,999 (25% early bird discount for first 5 enrollees)</li>
+                                    <li><small>You can also pay fee in 2 equal installments</small></li>
                                 </ul>
                             </li>
                         </ol>
@@ -1144,6 +1256,21 @@
         </div>
     </footer>
 
+  <!-- floating widgets -->
+<div id="whatsapp" data-contact="aHR0cHM6Ly93YS5tZS85MTg4MDM1Nzg5MzM="> <!-- Base64 of +15551234567 -->
+    <a href="aHR0cHM6Ly93YS5tZS85MTg4MDM1Nzg5MzM=" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+  
+  <div id="phone" data-contact="OTE4ODAzNTc4OTMz">
+    <a href="OTE4ODAzNTc4OTMz">
+      <i class="fa fa-phone"></i>
+    </a>
+  </div>
+  
+  
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
@@ -1212,6 +1339,24 @@
                 console.error('Failed to copy:', err);
             });
         }
+
+        // floating widgets
+
+        function decodeBase64(str) {
+                return atob(str);
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const whatsappDiv = document.getElementById('whatsapp');
+                const phoneDiv = document.getElementById('phone');
+
+                const whatsappNumber = decodeBase64(whatsappDiv.dataset.contact);
+                const phoneNumber = decodeBase64(phoneDiv.dataset.contact);
+
+                // Update links
+                whatsappDiv.querySelector('a').href = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}`;
+                phoneDiv.querySelector('a').href = `tel:${phoneNumber}`;
+            });
     </script>
 </body>
 </html>
